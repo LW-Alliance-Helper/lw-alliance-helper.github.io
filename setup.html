@@ -123,20 +123,25 @@
 <h3 id="profession-buddy-setup-buddy">🤝 Profession Buddy System</h3>
 <p class="command-path"><code>/setup</code> → <strong>"🤝 Buddy System"</strong> for configuration · <code>/buddy</code> for the hub</p>
 <p><strong>What to create in your sheet:</strong> A tab listing each member's profession (War Leader or Engineer). The bot reads it; you don't need a particular layout beyond a name column and a profession column.</p>
-<p>Pair your War Leaders with Engineers so everyone knows who repairs for whom. Members look up their buddy any time. Open <code>/setup</code> and select <strong>"🤝 Buddy System"</strong>. The wizard walks through <strong>7 steps</strong>:</p>
+<p>Pair your War Leaders with Engineers so everyone knows who repairs for whom. Members look up their buddy any time. Open <code>/setup</code> and select <strong>"🤝 Buddy System"</strong>. The wizard walks through <strong>11 steps</strong>:</p>
 <ol>
   <li><strong>Enable</strong>: turn the Buddy System on or off</li>
   <li><strong>Buddy list tab</strong>: which tab in your sheet holds professions and pairings</li>
+  <li><strong>Buddy presets tab</strong>: where saved pairing line-ups are written, so your presets stay on your own sheet</li>
+  <li><strong>Leave people out</strong> <em>(optional)</em>: a column on the buddy list tab that takes someone out of the list, for members who have left or don't want a buddy</li>
+  <li><strong>Keep the list in step with your roster</strong>: if the bot knows your roster (Member Sync or the Train Conductor Rotation), members who leave drop out of the buddy list on their own</li>
   <li><strong>Engineer doubling</strong>: whether one War Leader can be assigned two Engineers when Engineers outnumber War Leaders</li>
   <li><strong>Scarcity priority</strong>: when Engineers are scarce, who gets one first, your strongest War Leaders or alphabetical order</li>
   <li><strong>Reliability ranking</strong> <em>(optional)</em>: keep a 1-5 score column in your sheet and the bot pairs your most reliable Engineers with your strongest War Leaders. Sub-step 5a points the bot at the tab and column holding the scores (Keep current / Use default / pick your own).</li>
-  <li><strong>Leadership alerts</strong>: an optional channel where the bot posts a heads-up when pairings change</li>
+  <li><strong>Buddy reports</strong>: whether members can tell leadership a pairing isn't working out. They pick a reason and can add a note; leadership gets a notice with a button to re-pair them, and each report is saved to a tab in your sheet. The buddy being reported is never told. Sub-steps name the tab and the reasons members pick from (keep the defaults or write your own).</li>
+  <li><strong>Leadership alerts</strong>: the channel where buddy reports post, and where the bot posts a heads-up when pairings change</li>
   <li>💎 <strong>Buddy DMs</strong>: for Premium servers with Member Sync, the bot DMs members when their buddy changes. Customise the wording with <code>{name}</code>, <code>{buddy}</code>, and <code>{buddy_role}</code> placeholders, or use the default. Free servers can configure now; it just won't fire until you upgrade.</li>
 </ol>
 <p><strong>Day-to-day use:</strong></p>
 <ul>
   <li>Members run <code>/buddy</code> and select <strong>"🔍 Who's my buddy?"</strong> to see their pairing, or <strong>"📋 View buddy list"</strong> for the full list.</li>
   <li>Leadership uses <strong>"✏️ Manage pairings"</strong> to edit by hand, <strong>"🔄 Refresh from sheet"</strong> to pick up edits made directly in the sheet, and <strong>"📤 Post buddy list"</strong> to share it in a channel.</li>
+  <li>If buddy reports are on, members select <strong>"🔗 Buddy not working out?"</strong> under their pairing. Leadership gets the notice with <strong>"♻️ Re-pair these two"</strong> and <strong>"✅ Mark handled"</strong>, and a row on the Buddy Reports tab.</li>
   <li>(💎 Premium) <strong>"🪄 Auto-assign"</strong> pairs everyone automatically, <strong>"♻️ Re-pair from scratch"</strong> rebuilds every pairing, and <strong>"📌 Post self-service buttons"</strong> lets members update their own profession with one click.</li>
 </ul>
 <hr>
@@ -194,8 +199,8 @@
 </ul>
 <hr>
 <h3 id="champion-duel-setup">👑 Champion Duel</h3>
-<p class="command-path"><code>/champion_duel</code> for everything, including setup</p>
-<p><strong>What to create in your sheet:</strong> Nothing. Champion Duel keeps its own records, so there's no tab and no <code>/setup</code> step.</p>
+<p class="command-path"><code>/setup</code> → <strong>"👑 Champion Duel"</strong> for your warzone · <code>/champion_duel</code> for everything else</p>
+<p><strong>What to create in your sheet:</strong> Nothing. Champion Duel keeps its own records, so there's no tab.</p>
 <p>The first time anyone opens <code>/champion_duel</code>, the hub asks for two things:</p>
 <ol>
   <li><strong>Your warzone</strong>: select <strong>"⚙️ Set your warzone"</strong> and enter the warzone your alliance plays in.</li>
@@ -251,13 +256,15 @@
 <p><strong>What to create in your sheet:</strong> Nothing. The bot creates the roster tab if it doesn't already exist, and syncs into it without overwriting any columns you maintain alongside the bot-managed ones.</p>
 <p>Premium-only. Powers every DM-based feature in the bot: birthday DMs, train assignment DMs, the storm hub's <strong>"📨 Remind members to sign up"</strong> button, the post-Approve per-member assignment DMs, <code>/survey remind</code> via DM-via-roster, and auto-mention in train reminders. Without it those features either silently no-op or fall back to channel posts.</p>
 <p>Open <code>/setup</code> and select <strong>"👥 Member Sync"</strong>. The wizard walks through <strong>3 steps</strong>:</p>
-<ol><li><strong>Roster tab</strong>: which sheet tab the roster is written to. The bot syncs Discord ID, display name, and (optional) presence into its own columns and refuses to overwrite any column your alliance already maintains alongside them. Created automatically if it doesn't exist. The bot also adds a <strong>Bot UID</strong> (Bot User ID) column at the end of the tab, giving each member an ID that stays with them when they change their name or join Discord. Leave it in place.</li><li><strong>Filter by member role?</strong>: if you have a member role configured in <code>/setup</code>, you can limit the roster to just members holding that role. Pick <strong>"No"</strong> to include every (non-bot) member of the server.</li><li><strong>Auto-sync?</strong>: whether the bot should automatically re-sync when someone joins, leaves, or changes roles. Recommended on; pick <strong>"No"</strong> if you'd rather control sync timing yourself with <code>/members sync</code>.</li></ol>
+<ol><li><strong>Roster tab</strong>: which sheet tab the roster is written to. The bot syncs Discord ID, display name, and (optional) presence into its own columns and refuses to overwrite any column your alliance already maintains alongside them. Created automatically if it doesn't exist. The bot also adds a <strong>Bot UID</strong> (Bot User ID) column at the end of the tab, giving each member an ID that stays with them when they change their name or join Discord. Leave it in place.</li><li><strong>Filter by member role?</strong>: if you have a member role configured in <code>/setup</code>, you can limit the roster to just members holding that role. Pick <strong>"No"</strong> to include every (non-bot) member of the server.</li><li><strong>Auto-sync?</strong>: whether the bot should automatically re-sync when someone joins, leaves, or changes roles. Recommended on; pick <strong>"No"</strong> if you'd rather control sync timing yourself with <code>/members</code> → <strong>"🔄 Sync now"</strong>.</li></ol>
 <p>An initial sync runs at the end of the wizard so you can immediately use the DM-based features. The sync preview surfaces a presence column so you can see at a glance which roster members are currently in the Discord server.</p>
 <p><strong>Day-to-day use:</strong></p>
-<ul><li>If auto-sync is on, no day-to-day work: the roster stays current as members come and go.</li><li>Use <code>/members sync</code> to manually rebuild the roster sheet now (e.g. after a bulk role change, or if auto-sync was off and you've made changes).</li><li>Use <code>/members overview</code> to see the roster source, last-sync time, and current state at a glance.</li></ul>
+<ul><li>If auto-sync is on, no day-to-day work: the roster stays current as members come and go.</li><li>Use <code>/members</code> → <strong>"🔄 Sync now"</strong> to rebuild the roster sheet now (e.g. after a bulk role change, or if auto-sync was off and you've made changes).</li><li>Open <code>/members</code> to see the roster source, last-sync time, and current state at a glance.</li></ul>
 <hr>
-<h3 id="transfer-management-setup-transfers">🔁 Transfer Management 💎</h3>
-<p class="command-path"><code>/setup</code> → <strong>"🔁 Transfers"</strong> for configuration · <code>/transfers</code> for the hub</p>
+<h3 id="transfer-management-setup-transfers">🔁 Transfers</h3>
+<p class="command-path"><code>/transfers</code> → <strong>"🗳️ Open transfer tier recording"</strong> for tier recording · <code>/setup</code> → <strong>"🔁 Transfers"</strong> for 💎 Transfer Management</p>
+<p><strong>Transfer tier recording:</strong> nothing to create. The bot adds a Transfer Tiers tab to your sheet the first time, with one column per transfer surge (and a score column when you ask for scores). Each time, you name the event, how many days it stays open (14 unless you change it), whether to ask for transfer scores, and the messages members see while it's open and after it closes.</p>
+<h4>💎 Transfer Management</h4>
 <p><strong>What to create in your sheet:</strong> Nothing new. Point the bot at the recruiting sheet you already use. The only column it needs is the applicant's in-game name; everything else is optional. If you turn on decision write-back, the bot can add its own status columns for you.</p>
 <p>Premium-only. Transfer Management watches your recruiting sheet and brings the moments that matter into Discord, so a promising applicant never slips through. You keep working in your sheet exactly as you do today; the bot reads it on a schedule and posts when something changes. Open <code>/setup</code> and select <strong>"🔁 Transfers"</strong> to run the wizard:</p>
 <ol>
@@ -272,13 +279,13 @@
 <blockquote><p><strong>⚠️ Server-wide sheets:</strong> if you connect a shared sheet owned by someone else, the bot's service account needs read access to it, so coordinate with whoever owns it. The bot only ever <em>writes</em> to your own recruiting sheet, never to a shared one.</p></blockquote>
 <p><strong>Day-to-day use:</strong></p>
 <ul>
-  <li>Run <code>/transfers</code> any time to open the hub: the current watch status (sheet, channel, filter, sources) plus <strong>"📋 View applicants"</strong>, <strong>"⏸️ Pause"</strong> and <strong>"⚙️ Setup Transfers"</strong>. Pause between transfer windows: it stops checking your sheet and keeps every setting.</li>
+  <li>Run <code>/transfers</code> any time to open the hub: transfer tier recording, and the current watch status (sheet, channel, filter, sources) plus <strong>"📋 View applicants"</strong>, <strong>"⏸️ Pause"</strong> and <strong>"⚙️ Setup Transfers"</strong>. Pause between transfer windows: it stops checking your sheet and keeps every setting.</li>
   <li>When a new applicant appears or a recruiter changes a status in your sheet, the bot posts a notice with <strong>"📄 Full details"</strong>, one-click draft-a-message buttons, and (if you set up decisions) buttons to mark the applicant right from Discord.</li>
   <li>Your sheet stays the source of truth. The bot reflects and acts on it; it never becomes a second copy of your recruiting data.</li>
 </ul>
 <hr>
 <h3 id="leadership-duties">🪪 Leadership Duties 💎</h3>
-<p class="command-path"><code>/duties</code> → <strong>"⚙️ Open setup"</strong> to name your Sheet tab</p>
+<p class="command-path"><code>/setup</code> → <strong>"🪪 Leadership Duties"</strong> or <code>/duties</code> for the hub · <strong>"⚙️ Open setup"</strong> there to name your Sheet tab</p>
 <p><strong>What to create in your sheet:</strong> Nothing. The bot writes duty assignments and what leadership expects to a tab in your sheet. Name it in <strong>"⚙️ Open setup"</strong> (default <code>Duties</code>).</p>
 <p>Premium-only. Leadership Duties records the standing duties your leadership team splits between you, reminds the people assigned, and gives members a private line to the right leaders. Open <code>/duties</code> and set it up in any order:</p>
 <ol>

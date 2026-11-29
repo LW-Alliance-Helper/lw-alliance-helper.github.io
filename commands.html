@@ -68,10 +68,10 @@
 <h2 id="profession-buddy">🤝 Profession Buddy System</h2>
 <p>Pair your War Leaders with Engineers so every War Leader knows who repairs for them and every Engineer knows who to follow. Members look up their buddy any time. 💎 Premium adds automatic pairing, one-click re-pairing, self-service profession buttons, and buddy-change DMs. Open <code>/buddy</code> for the hub.</p>
 <ul>
-  <li><code>/setup</code> → <strong>"🤝 Buddy System"</strong>: Configure the buddy sheet tab, whether one War Leader can take two Engineers, how to break ties when Engineers are scarce, an optional reliability ranking, a leadership alerts channel, and (💎 Premium) buddy-change DMs.</li>
+  <li><code>/setup</code> → <strong>"🤝 Buddy System"</strong>: Configure the buddy sheet tab, whether one War Leader can take two Engineers, how to break ties when Engineers are scarce, an optional reliability ranking, whether members can report a pairing that isn't working, a leadership alerts channel, and (💎 Premium) buddy-change DMs.</li>
   <li><code>/buddy</code>: <strong>Buddy hub.</strong> Opens an embed with your current pairings plus a button grid:
     <ul>
-      <li><strong>Anyone:</strong> <strong>"🔍 Who's my buddy?"</strong> shows your own pairing; <strong>"📋 View buddy list"</strong> shows every War Leader ↔ Engineer pairing.</li>
+      <li><strong>Anyone:</strong> <strong>"🔍 Who's my buddy?"</strong> shows your own pairing, with <strong>"🔗 Buddy not working out?"</strong> to tell leadership a pairing isn't working; <strong>"📋 View buddy list"</strong> shows every War Leader ↔ Engineer pairing.</li>
       <li><strong>Leadership:</strong> <strong>"✏️ Manage pairings"</strong> edits pairs by hand, <strong>"🔄 Refresh from sheet"</strong> re-reads your sheet and applies hand edits, <strong>"📤 Post buddy list"</strong> posts the list to the channel, and <strong>"⚙️ Open setup"</strong> jumps into the wizard.</li>
       <li><strong>💎 Premium:</strong> <strong>"🪄 Auto-assign"</strong> pairs everyone automatically (pairing your strongest War Leaders with your most reliable Engineers when you keep a reliability score), <strong>"♻️ Re-pair from scratch"</strong> wipes and rebuilds every pairing, and <strong>"📌 Post self-service buttons"</strong> drops one-click profession buttons members use to update their own role.</li>
     </ul>
@@ -169,15 +169,17 @@
 <p>Pull everything the bot knows about a member, power, storm sign-ups and attendance, train drives, and survey activity, into one embed.</p>
 <ul>
   <li><code>/my_stats</code>: Anyone can see their own stats, shown privately to them with a button to share if they want.</li>
-  <li><code>/member_stats</code>: Leadership picks any member from a dropdown and sees their full stats, including leadership-only details like storm primary / sub / sit-out placement and recency dates.</li>
+  <li><code>/members</code> → <strong>"🔍 Look up a member"</strong>: Leadership picks any member from a dropdown and sees their full stats, including leadership-only details like storm primary / sub / sit-out placement and recency dates.</li>
 </ul>
 <hr>
-<h2 id="transfer-management">🔁 Transfer Management 💎</h2>
-<p>Premium-only. A passive watcher over your recruiting sheet: the bot pings your chosen channel when a new applicant appears or a recruiter marks someone Confirmed, Declined, or anything in between. It drafts your in-game messages, can pull matching players from a server-wide sheet or intake form, and (if you set it up) writes your decisions back to your own sheet. Your sheet stays the source of truth. Open <code>/transfers</code> for the hub.</p>
+<h2 id="transfer-management">🔁 Transfers</h2>
+<p><strong>Transfer tier recording.</strong> After a season, ask your members which transfer tier they reached. They answer with a button, and every answer goes to your sheet, one column per transfer surge, so you can follow each member from one transfer event to the next.</p>
+<p>💎 <strong>Transfer Management</strong> is a passive watcher over your recruiting sheet: the bot pings your chosen channel when a new applicant appears or a recruiter marks someone Confirmed, Declined, or anything in between. It drafts your in-game messages, can pull matching players from a server-wide sheet or intake form, and (if you set it up) writes your decisions back to your own sheet. Your sheet stays the source of truth. Open <code>/transfers</code> for the hub.</p>
 <p>If the watched tab is renamed or deleted, or the bot loses access to the sheet, leadership gets a notice saying exactly what broke, plus a warning on the <code>/transfers</code> hub. The watcher tells you once rather than repeatedly, re-nudges after a day if it's still broken, and posts a recovery line as soon as it can read your sheet again.</p>
 <ul>
-  <li><code>/setup</code> → <strong>"🔁 Transfers"</strong>: 💎 Run the setup wizard: tell the bot how your sheet is laid out, auto-map the columns, pick a notification channel and style (one message per applicant or a batched digest), build a new-applicant filter, connect optional shared-sheet / form sources, and set up decisions (Confirm / Decline / a status) the bot adds to your sheet and writes back from Discord.</li>
-  <li><code>/transfers</code>: <strong>Transfer hub.</strong> Shows the watch status (sheet, channel, filter, sources) plus <strong>"📋 View applicants"</strong>, <strong>"⏸️ Pause"</strong> and <strong>"⚙️ Setup Transfers"</strong>. Pause between transfer windows: it stops checking your sheet and keeps every setting. New-applicant and status-change notices post to your chosen channel with <strong>"📄 Full details"</strong>, draft-a-message buttons, and (if you set up decisions) buttons to mark applicants right from Discord.</li>
+  <li><code>/transfers</code> → <strong>"🗳️ Open transfer tier recording"</strong>: name the transfer surge event (for example Post-Season 5), how many days it stays open (14 unless you change it), whether to ask for each member's transfer score too, and the message members see, then pick the channel. Members answer with <strong>⚪ Follower</strong>, <strong>🔵 Trailblazer</strong>, <strong>🟣 Contributor</strong> or <strong>🟡 Elite</strong> and can change their answer until it closes. It closes itself when the time is up, or use <strong>"⏹️ Close recording"</strong> to close it early; the post then shows your closing message.</li>
+  <li><code>/setup</code> → <strong>"🔁 Transfers"</strong>: 💎 Run the Transfer Management setup wizard: tell the bot how your sheet is laid out, auto-map the columns, pick a notification channel and style (one message per applicant or a batched digest), build a new-applicant filter, connect optional shared-sheet / form sources, and set up decisions (Confirm / Decline / a status) the bot adds to your sheet and writes back from Discord.</li>
+  <li><code>/transfers</code>: <strong>Transfers hub.</strong> Opens transfer tier recording and, 💎 with Transfer Management, shows the watch status (sheet, channel, filter, sources) plus <strong>"📋 View applicants"</strong>, <strong>"⏸️ Pause"</strong> and <strong>"⚙️ Setup Transfers"</strong>. Pause between transfer windows: it stops checking your sheet and keeps every setting. New-applicant and status-change notices post to your chosen channel with <strong>"📄 Full details"</strong>, draft-a-message buttons, and (if you set up decisions) buttons to mark applicants right from Discord.</li>
 </ul>
 <hr>
 <h2 id="leadership-duties">🪪 Leadership Duties 💎</h2>
@@ -194,8 +196,7 @@
 <p>Premium-only. Writes every member's Discord ID and name to a sheet tab so DM-based features (birthday DMs, train DMs, storm reminders, scheduled survey reminders, auto-mention) can find members by name. Most alliances configure this once and let auto-sync keep it current.</p>
 <ul>
   <li><code>/setup</code> → <strong>"👥 Member Sync"</strong>: 💎 Configure the roster tab, optional role filter (member-role-only vs every non-bot), and whether to auto-resync when members join, leave, or change roles. The bot syncs into its own columns and refuses to overwrite any column your alliance already maintains alongside them, and the sync preview surfaces a presence column. Runs an initial sync at the end.</li>
-  <li><code>/members overview</code>: 💎 See the roster source, last-sync time, and current state at a glance.</li>
-  <li><code>/members sync</code>: 💎 Manually rebuild the roster sheet now. Useful after a bulk role change or if auto-sync is off.</li>
+  <li><code>/members</code>: <strong>Members hub.</strong> Leadership only. Shows Member Sync's state and when the roster last synced, with <strong>"🔍 Look up a member"</strong>, 💎 <strong>"🔄 Sync now"</strong> to rebuild the roster sheet now (useful after a bulk role change or if auto-sync is off), and 💎 <strong>"⚙️ Open setup"</strong>.</li>
 </ul>
 <hr>
 <h2 id="data-portability">📦 Data Portability</h2>
